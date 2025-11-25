@@ -1,0 +1,41 @@
+package com.deliverybackend.delivery.user.controllers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.deliverybackend.delivery.user.dto.LoginResponseDto;
+import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
+import com.deliverybackend.delivery.user.dto.LoginRequestDto;
+import com.deliverybackend.delivery.user.service.LoginService;
+
+@RestController
+public class LoginController {
+
+    @Autowired
+    LoginService loginService;
+    
+    @PostMapping("/api/v1/authenticate")
+    public ResponseEntity<LoginResponseDto> authenticateUser(@RequestBody LoginRequestDto request ){
+        if(request==null){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
+        LoginResponseDto response = loginService.loginUser(request);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PostMapping("/api/v1/registerUser")
+    public ResponseEntity<String> newUser(@RequestBody RegisterRequestDto request){
+        if(request==null){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Fill all details");
+        }
+        loginService.registerUser(request);
+        return ResponseEntity.status(HttpStatus.OK).body("User registered successfully");
+    }
+
+    
+
+}
