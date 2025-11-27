@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import com.deliverybackend.delivery.common.CustomException;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginResponseDto;
+import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
 import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
 import com.deliverybackend.delivery.user.entities.Login;
 import com.deliverybackend.delivery.user.repositories.LoginRepository;
@@ -35,5 +36,14 @@ public class LoginService {
         login.setPassword(request.getPassword());
         login.setPhoneNumber(request.getPhoneNumber());
         loginRepository.save(login);
+    }
+
+    public ProfileResponseDto getProfile(Long id){
+        Login login = loginRepository.findById(id).orElseThrow(()->new CustomException("Not Found", "No profile information"));
+        ProfileResponseDto response = new ProfileResponseDto();
+        response.setEmail(login.getEmail());
+        response.setName(login.getName());
+        response.setPhoneNumber(login.getPhoneNumber());
+        return response;
     }
 }
