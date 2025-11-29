@@ -13,11 +13,11 @@ public class WebConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**") // applies to all endpoints
-                        .allowedOrigins("http://localhost:3000") // React app URL
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                        .allowedHeaders("*")
-                        .allowCredentials(true);
+                registry.addMapping("/**")
+                        .allowedOrigins("*")  // ✅ allow all origins (only for testing)
+                        .allowedMethods("*")  // ✅ allow all HTTP methods
+                        .allowedHeaders("*")  // ✅ allow all headers
+                        .allowCredentials(false);
             }
         };
     }
