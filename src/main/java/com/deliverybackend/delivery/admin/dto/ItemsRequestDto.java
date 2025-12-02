@@ -9,4 +9,6 @@ public class ItemsRequestDto {
     private Double price;
     private String category;
     private Boolean status;
+    private String photo;
+    private Double quantity;
 }

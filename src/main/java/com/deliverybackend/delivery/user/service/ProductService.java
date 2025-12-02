@@ -33,6 +33,8 @@ public class ProductService {
             item.setName(dto.getName());
             item.setPrice(dto.getPrice());
             item.setId(dto.getId());
+            item.setPhoto(dto.getPhoto());
+            item.setQuantity(dto.getQuantity());
             response.add(item);
         }
         return response;
@@ -45,6 +47,7 @@ public class ProductService {
             order.setPrice(request.getPrice());
             order.setQuantity(request.getQuantity());
             order.setName(request.getName());
+            order.setOrderStatus("Order Placed");
             order.getLogin().setId(request.getUserId());
             orderRepository.save(order);
         }
