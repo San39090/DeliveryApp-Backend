@@ -6,10 +6,8 @@ import lombok.Data;
 
 @Data
 public class OrderRequestDto {
-    private String name;
-    private String email;
+    private Long userId;
     private String productName;
-    private String phoneNumber;
     private String productCategory;
     private Double productQuantity;
     private Double price;

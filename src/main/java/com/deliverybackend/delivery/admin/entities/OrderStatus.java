@@ -23,11 +23,11 @@ public class OrderStatus {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToMany
+    @OneToOne
     @JoinColumn (name = "item_id")
     private Items items;
 
-    @ManyToMany
+    @OneToOne
     @JoinColumn(name = "user_id")
     private Login login;
 
