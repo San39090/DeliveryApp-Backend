@@ -11,6 +11,6 @@ import com.deliverybackend.delivery.admin.entities.Items;
 @Repository
 public interface ItemsRepository extends JpaRepository<Items,Long> {
 
-    @Query(value = "select * from items_table where status = 1",nativeQuery = true)
+    @Query(value = "select * from items_table where status = true",nativeQuery = true)
     List<Items> getItems();
 }
