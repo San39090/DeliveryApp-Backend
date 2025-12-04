@@ -24,6 +24,7 @@ public class Order {
     private Integer quantity;
     private Double price;
     private LocalDateTime orderPlacedTime;
+    private String orderStatus;
 
     @ManyToOne
     @JoinColumn(name = "user_order_id")

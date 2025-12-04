@@ -14,10 +14,11 @@ public class Items {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    private Double quantity;
     private String category;
     private String name;
     private Double price;
     private String description;
     private Boolean status;
+    private String photo;
 }
