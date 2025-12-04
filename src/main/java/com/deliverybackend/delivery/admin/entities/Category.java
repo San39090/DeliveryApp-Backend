@@ -19,5 +19,5 @@ public class Category {
     private String fullUnits;
     private String shortUnits;
     private String photo;
-    private boolean status;
+    private Boolean status;
 }
