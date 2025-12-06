@@ -2,7 +2,7 @@ package com.deliverybackend.delivery.admin.entities;
 
 import java.time.LocalDateTime;
 
-import com.deliverybackend.delivery.user.entities.Login;
+import com.deliverybackend.delivery.user.entities.User;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,7 +29,7 @@ public class OrderStatus {
 
     @OneToOne
     @JoinColumn(name = "user_id")
-    private Login login;
+    private User login;
 
     private String orderStatus;
 

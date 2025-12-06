@@ -12,8 +12,8 @@ import com.deliverybackend.delivery.admin.dto.OrderStatusReponseDto;
 import com.deliverybackend.delivery.admin.entities.OrderStatus;
 import com.deliverybackend.delivery.admin.repositories.OrderStatusRepository;
 import com.deliverybackend.delivery.common.CustomException;
-import com.deliverybackend.delivery.user.entities.Login;
-import com.deliverybackend.delivery.user.repositories.LoginRepository;
+import com.deliverybackend.delivery.user.entities.User;
+import com.deliverybackend.delivery.user.repositories.UserRepository;
 
 @Service
 public class OrderStatusService {
@@ -22,10 +22,10 @@ public class OrderStatusService {
     OrderStatusRepository orderStatusRepository;
 
     @Autowired
-    LoginRepository loginRepository;
+    UserRepository loginRepository;
 
     public void save(OrderRequestDto request){
-        Login login = loginRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not Found", "User not found"));
+        User login = loginRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not Found", "User not found"));
         OrderStatus orderStatus = new OrderStatus();
         orderStatus.setTime(LocalDateTime.now());
         orderStatus.setOrderStatus("Order Placed");

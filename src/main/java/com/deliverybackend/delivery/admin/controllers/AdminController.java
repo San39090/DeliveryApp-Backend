@@ -1,0 +1,48 @@
+package com.deliverybackend.delivery.admin.controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.deliverybackend.delivery.admin.dto.AdminRequestDto;
+import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
+import com.deliverybackend.delivery.admin.service.AdminService;
+
+@RestController
+public class AdminController {
+
+    @Autowired
+    AdminService adminService;
+    
+    @PostMapping("/api/v1/createadmin")
+    public ResponseEntity<String> registerAdmin(@RequestBody AdminRequestDto request){
+        if(request==null){
+            return ResponseEntity.status(HttpStatus.OK).body("Empty fields");
+        }
+        String res = adminService.saveAdmin(request);
+        return ResponseEntity.status(HttpStatus.OK).body("Admin created successfully");
+    }
+
+    @GetMapping("/api/v1/getadmins")
+    public ResponseEntity<List<AdminResponseDto>> listAdmins(){
+        List<AdminResponseDto> response = adminService.getAdmins();
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PutMapping("/api/v1/editadmin/{id}")
+    public ResponseEntity<String> updateAdmin(@PathVariable Long id,@RequestBody AdminRequestDto request){
+        if(request ==null){
+            return ResponseEntity.status(HttpStatus.OK).body("Empty fields");
+        }
+        adminService.editAdmin(id,request);
+        return ResponseEntity.status(HttpStatus.OK).body("admin edited successfully");
+    }
+}
