@@ -1,4 +1,4 @@
-package com.deliverybackend.delivery.user.entities;
+package com.deliverybackend.delivery.admin.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,13 +9,14 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "users")
-public class Login {
+@Table(name = "admins")
+public class Admin {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
+
     private String email;
-    private String phoneNumber;
+    private String name;
     private String password;
+    private String phoneNumber;
 }

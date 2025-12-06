@@ -14,14 +14,14 @@ import com.deliverybackend.delivery.user.dto.LoginResponseDto;
 import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
 import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
-import com.deliverybackend.delivery.user.service.LoginService;
+import com.deliverybackend.delivery.user.service.UserService;
 
 @RestController
 @CrossOrigin
-public class LoginController {
+public class UserController {
 
     @Autowired
-    LoginService loginService;
+    UserService loginService;
     
     @PostMapping("/api/v1/authenticate")
     public ResponseEntity<LoginResponseDto> authenticateUser(@RequestBody LoginRequestDto request ){
