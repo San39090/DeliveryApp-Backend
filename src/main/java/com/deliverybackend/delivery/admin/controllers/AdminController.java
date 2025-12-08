@@ -53,4 +53,10 @@ public class AdminController {
         adminService.removeAdmin(id);
         return ResponseEntity.status(HttpStatus.OK).body("admin deleted successfully");
     }
+
+    @GetMapping("/api/v1/getadmin/{id}")
+    public ResponseEntity<AdminResponseDto> adminById(@PathVariable Long id){
+        AdminResponseDto response = adminService.adminId(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 }
