@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.deliverybackend.delivery.admin.dto.AdminEditRequestDto;
 import com.deliverybackend.delivery.admin.dto.AdminRequestDto;
 import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
 import com.deliverybackend.delivery.admin.entities.Admin;
@@ -29,6 +30,8 @@ public class AdminService {
         admin.setName(request.getName());
         admin.setPassword(request.getPassword());
         admin.setPhoneNumber(request.getPhoneNumber());
+        admin.setRole(request.getRole());
+        admin.setStatus(true);
         adminRepository.save(admin);
         return "User created";
     }
@@ -47,11 +50,18 @@ public class AdminService {
         return response;
     }
 
-    public void editAdmin(Long id,AdminRequestDto request){
+    public void editAdmin(Long id,AdminEditRequestDto request){
         Admin admin = adminRepository.findById(id).orElseThrow(()-> new CustomException("Not Found","Admin does not exist"));
         admin.setEmail(request.getEmail());
         admin.setName(request.getName());
         admin.setPhoneNumber(request.getPhoneNumber());
+        admin.setRole(request.getRole());
+        adminRepository.save(admin);
+    }
+
+    public void removeAdmin(Long id){
+        Admin admin = adminRepository.findById(id).orElseThrow(()-> new CustomException("Not found", "Admin not found"));
+        admin.setStatus(false);
         adminRepository.save(admin);
     }
 }

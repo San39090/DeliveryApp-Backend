@@ -19,4 +19,6 @@ public class Admin {
     private String name;
     private String password;
     private String phoneNumber;
+    private Boolean status;
+    private String role;
 }
