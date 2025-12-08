@@ -38,7 +38,7 @@ public class AdminService {
 
     public List<AdminResponseDto> getAdmins(){
         List<AdminResponseDto> response = new ArrayList<>();
-        List<Admin> datas = adminRepository.findPresent();
+        List<Admin> datas = adminRepository.fetchPresent();
         for(Admin data:datas){
             AdminResponseDto dto = new AdminResponseDto();
             dto.setEmail(data.getEmail());
