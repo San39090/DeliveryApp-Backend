@@ -8,4 +8,5 @@ public class AdminResponseDto {
     private String name;
     private String email;
     private String phoneNumber;
+    private String role;
 }
