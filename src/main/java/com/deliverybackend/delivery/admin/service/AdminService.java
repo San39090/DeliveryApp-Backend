@@ -44,7 +44,8 @@ public class AdminService {
             dto.setEmail(data.getEmail());
             dto.setId(data.getId());
             dto.setName(data.getName());
-            dto.setPhoneNumber(data.getPhoneNumber());;
+            dto.setPhoneNumber(data.getPhoneNumber());
+            dto.setRole(data.getRole());
             response.add(dto);
         }
         return response;
