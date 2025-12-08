@@ -1,5 +1,6 @@
 package com.deliverybackend.delivery.admin.repositories;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,6 +12,9 @@ import com.deliverybackend.delivery.admin.entities.Admin;
 @Repository
 public interface AdminRepository extends JpaRepository<Admin,Long> {
     
-    @Query(name = "select * from admins where email = ?1",nativeQuery = true)
-    Optional<Admin> findByEmail(String email);
+    @Query(name = "select * from admins where email = ?1 and status = true",nativeQuery = true)
+    Optional<Admin> findByEmail(String email,Boolean status);
+
+    @Query (name = "select * from admins where status = true")
+    List<Admin> findPresent();
 }

@@ -21,7 +21,7 @@ public class AdminService {
     AdminRepository adminRepository;
     
     public String saveAdmin(AdminRequestDto request){
-        Optional<Admin> present = adminRepository.findByEmail(request.getEmail());
+        Optional<Admin> present = adminRepository.findByEmail(request.getEmail(),true);
         if(present.isPresent()){
             throw new CustomException("Found email", "User already exists");
         }
@@ -38,7 +38,7 @@ public class AdminService {
 
     public List<AdminResponseDto> getAdmins(){
         List<AdminResponseDto> response = new ArrayList<>();
-        List<Admin> datas = adminRepository.findAll();
+        List<Admin> datas = adminRepository.findPresent();
         for(Admin data:datas){
             AdminResponseDto dto = new AdminResponseDto();
             dto.setEmail(data.getEmail());
