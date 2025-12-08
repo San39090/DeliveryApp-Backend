@@ -3,20 +3,25 @@ package com.deliverybackend.delivery.user.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.deliverybackend.delivery.user.dto.LoginResponseDto;
+import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
 import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
-import com.deliverybackend.delivery.user.service.LoginService;
+import com.deliverybackend.delivery.user.service.UserService;
 
 @RestController
-public class LoginController {
+@CrossOrigin
+public class UserController {
 
     @Autowired
-    LoginService loginService;
+    UserService loginService;
     
     @PostMapping("/api/v1/authenticate")
     public ResponseEntity<LoginResponseDto> authenticateUser(@RequestBody LoginRequestDto request ){
@@ -36,6 +41,10 @@ public class LoginController {
         return ResponseEntity.status(HttpStatus.OK).body("User registered successfully");
     }
 
-    
+    @GetMapping("/api/v1/profile/{id}")
+    public ResponseEntity<ProfileResponseDto> getProfileInfo(@PathVariable Long id){
+        ProfileResponseDto response = loginService.getProfile(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 
 }

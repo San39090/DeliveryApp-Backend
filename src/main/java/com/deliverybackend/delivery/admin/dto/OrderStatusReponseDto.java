@@ -1,0 +1,20 @@
+package com.deliverybackend.delivery.admin.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+
+@Data
+public class OrderStatusReponseDto {
+    private Long id;
+    private String name;
+    private String email;
+    private String phoneNumber;
+    private String productName;
+    private Double price;
+    private Double quantity;
+    private String orderStatus;
+    private LocalDateTime time;
+    private String productDescription;
+    private String category;
+}

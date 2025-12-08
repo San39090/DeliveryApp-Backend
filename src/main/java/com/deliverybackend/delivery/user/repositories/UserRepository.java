@@ -5,10 +5,10 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import com.deliverybackend.delivery.user.entities.Login;
+import com.deliverybackend.delivery.user.entities.User;
 
-public interface LoginRepository extends JpaRepository<Login,Long> {
+public interface UserRepository extends JpaRepository<User,Long> {
     
     @Query(value = "select * from users where email = ?1",nativeQuery = true)
-    Optional<Login> findByEmail(String email);
+    Optional<User> findByEmail(String email);
 }
