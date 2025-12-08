@@ -58,5 +58,6 @@ public class AdminController {
     public ResponseEntity<AdminResponseDto> getAdminById(@PathVariable Long id){
         AdminResponseDto response = adminService.adminId(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
+        //new
     }
 }
