@@ -65,4 +65,15 @@ public class AdminService {
         admin.setStatus(false);
         adminRepository.save(admin);
     }
+
+    public AdminResponseDto adminId(Long id){
+        Admin admin = adminRepository.findById(id).orElseThrow(()-> new CustomException("Not found", "Admin not found"));
+        AdminResponseDto dto = new AdminResponseDto();
+        dto.setEmail(admin.getEmail());
+        dto.setId(admin.getId());
+        dto.setName(admin.getName());
+        dto.setPhoneNumber(admin.getPhoneNumber());
+        dto.setRole(admin.getRole());
+        return dto;
+    }
 }
