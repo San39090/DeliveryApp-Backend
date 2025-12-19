@@ -23,6 +23,8 @@ public class ItemsService {
         items.setStatus(true);
         items.setQuantity(request.getQuantity());
         items.setPhoto(request.getPhoto());
+        items.setDiscount(request.getDiscount());
+        items.setPercent(request.getPercent());
         itemsRepository.save(items);
     }
 
@@ -40,6 +42,8 @@ public class ItemsService {
         items.setPhoto(request.getPhoto());
         items.setPrice(request.getPrice());
         items.setQuantity(request.getQuantity());
+        items.setDiscount(request.getDiscount());
+        items.setPercent(request.getPercent());
         items.setStatus(true);
         itemsRepository.save(items);
     }

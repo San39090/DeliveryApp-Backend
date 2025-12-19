@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.deliverybackend.delivery.user.dto.LoginResponseDto;
 import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
 import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
+import com.deliverybackend.delivery.user.dto.LocationRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
 import com.deliverybackend.delivery.user.service.UserService;
 
@@ -45,6 +47,15 @@ public class UserController {
     public ResponseEntity<ProfileResponseDto> getProfileInfo(@PathVariable Long id){
         ProfileResponseDto response = loginService.getProfile(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PatchMapping("/api/v1/savelocation")
+    public ResponseEntity<String> savelocation(@RequestBody LocationRequestDto request){
+        if(request==null){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Empty Request");
+        }
+        loginService.saveLocation(request);
+        return ResponseEntity.status(HttpStatus.OK).body("Location saved successfully");
     }
 
 }
