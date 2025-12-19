@@ -35,6 +35,7 @@ public class ProductService {
             item.setId(dto.getId());
             item.setPhoto(dto.getPhoto());
             item.setQuantity(dto.getQuantity());
+            item.setDiscount(dto.getDiscount());
             response.add(item);
         }
         return response;

@@ -13,4 +13,5 @@ public class DashboardResponseDto {
     private String description;
     private Double quantity;
     private String photo;
+    private Double discount;
 }
