@@ -21,4 +21,6 @@ public class Items {
     private String description;
     private Boolean status;
     private String photo;
+    private Float percent;
+    private Double discount;
 }

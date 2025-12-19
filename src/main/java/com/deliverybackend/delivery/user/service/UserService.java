@@ -1,9 +1,14 @@
 package com.deliverybackend.delivery.user.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.deliverybackend.delivery.admin.dto.CustomerResponseDto;
 import com.deliverybackend.delivery.common.CustomException;
+import com.deliverybackend.delivery.user.dto.LocationRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginResponseDto;
 import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
@@ -39,6 +44,7 @@ public class UserService {
         login.setName(request.getName());
         login.setPassword(request.getPassword());
         login.setPhoneNumber(request.getPhoneNumber());
+        login.setAddress(request.getAddress());
         loginRepository.save(login);
     }
 
@@ -49,5 +55,27 @@ public class UserService {
         response.setName(login.getName());
         response.setPhoneNumber(login.getPhoneNumber());
         return response;
+    }
+
+    public List<CustomerResponseDto> getAllCustomers(){
+        List<CustomerResponseDto> customerDtos = new ArrayList<>();
+        List<User> customers = loginRepository.findAll();
+        for(User customer:customers){
+            CustomerResponseDto dto = new CustomerResponseDto();
+            dto.setName(customer.getName());
+            dto.setEmail(customer.getEmail());
+            dto.setId(customer.getId());
+            dto.setPhoneNumber(customer.getPhoneNumber());
+            dto.setLocationUrl(customer.getLocationUrl());
+            dto.setAddress(customer.getAddress());
+            customerDtos.add(dto);
+        }
+        return customerDtos;
+    }
+
+    public void saveLocation(LocationRequestDto request){
+        User user = loginRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not found", "User not found"));
+        user.setLocationUrl(request.getLocationUrl());
+        loginRepository.save(user);
     }
 }
