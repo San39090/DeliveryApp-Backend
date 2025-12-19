@@ -10,5 +10,4 @@ public class CustomerResponseDto {
     private String phoneNumber;
     private Long id;
     private String locationUrl;
-    private String address;
 }
