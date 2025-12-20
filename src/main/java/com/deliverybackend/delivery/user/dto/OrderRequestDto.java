@@ -10,6 +10,5 @@ public class OrderRequestDto {
     private String name;
     private Double price;
     private Integer quantity;
-    private LocalDateTime time;
     private Long userId;
 }
