@@ -9,10 +9,13 @@ import org.springframework.stereotype.Service;
 
 import com.deliverybackend.delivery.admin.entities.Items;
 import com.deliverybackend.delivery.admin.repositories.ItemsRepository;
+import com.deliverybackend.delivery.common.CustomException;
 import com.deliverybackend.delivery.user.dto.DashboardResponseDto;
 import com.deliverybackend.delivery.user.dto.OrderRequestDto;
 import com.deliverybackend.delivery.user.entities.Order;
+import com.deliverybackend.delivery.user.entities.User;
 import com.deliverybackend.delivery.user.repositories.OrderRepository;
+import com.deliverybackend.delivery.user.repositories.UserRepository;
 
 @Service
 public class ProductService {
@@ -22,6 +25,9 @@ public class ProductService {
 
     @Autowired
     OrderRepository orderRepository;
+
+    @Autowired
+    UserRepository logRepository;
     
     public List<DashboardResponseDto> getDashboard(){
         List<DashboardResponseDto> response = new ArrayList<>();
@@ -49,7 +55,8 @@ public class ProductService {
             order.setQuantity(request.getQuantity());
             order.setName(request.getName());
             order.setOrderStatus("Order Placed");
-            order.getLogin().setId(request.getUserId());
+            User user = logRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not found", "User not found"));
+            order.setLogin(user);
             orderRepository.save(order);
         }
     }
