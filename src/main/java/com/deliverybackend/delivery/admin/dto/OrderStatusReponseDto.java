@@ -12,9 +12,10 @@ public class OrderStatusReponseDto {
     private String phoneNumber;
     private String productName;
     private Double price;
-    private Double quantity;
+    private Integer quantity;
     private String orderStatus;
     private LocalDateTime time;
     private String productDescription;
     private String category;
+    private String address;
 }
