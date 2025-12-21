@@ -3,6 +3,7 @@ package com.deliverybackend.delivery.user.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,7 @@ import com.deliverybackend.delivery.admin.repositories.ItemsRepository;
 import com.deliverybackend.delivery.common.CustomException;
 import com.deliverybackend.delivery.user.dto.DashboardResponseDto;
 import com.deliverybackend.delivery.user.dto.OrderRequestDto;
+import com.deliverybackend.delivery.user.dto.OrderResponseDto;
 import com.deliverybackend.delivery.user.entities.Order;
 import com.deliverybackend.delivery.user.entities.User;
 import com.deliverybackend.delivery.user.repositories.OrderRepository;
@@ -27,7 +29,7 @@ public class ProductService {
     OrderRepository orderRepository;
 
     @Autowired
-    UserRepository logRepository;
+    UserRepository loginRepository;
     
     public List<DashboardResponseDto> getDashboard(){
         List<DashboardResponseDto> response = new ArrayList<>();
@@ -55,9 +57,28 @@ public class ProductService {
             order.setQuantity(request.getQuantity());
             order.setName(request.getName());
             order.setOrderStatus("Order Placed");
-            User user = logRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not found", "User not found"));
+            User user = loginRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not found", "User not found"));
             order.setLogin(user);
             orderRepository.save(order);
         }
+    }
+
+    public List<OrderResponseDto> getOrders(Long id){
+        List<OrderResponseDto> response = new ArrayList<>();
+        User user = loginRepository.findById(id).orElseThrow(()-> new CustomException("Not found", "User not found"));
+        Optional<List<Order>>ordersOptional = orderRepository.findByAllId(id);
+        if(ordersOptional.isPresent()){
+            List<Order>orders = ordersOptional.get();
+            for(Order order:orders){
+                OrderResponseDto dto = new OrderResponseDto();
+                dto.setName(user.getName());
+                dto.setProductName(order.getName());
+                dto.setOrderStatus(order.getOrderStatus());
+                dto.setPrice(order.getPrice());
+                dto.setQuantity(order.getQuantity());
+                response.add(dto);
+            }
+        }
+        return response;
     }
 }

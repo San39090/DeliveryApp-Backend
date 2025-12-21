@@ -7,11 +7,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.deliverybackend.delivery.user.dto.DashboardResponseDto;
 import com.deliverybackend.delivery.user.dto.OrderRequestDto;
+import com.deliverybackend.delivery.user.dto.OrderResponseDto;
 import com.deliverybackend.delivery.user.service.ProductService;
 
 @RestController
@@ -37,5 +39,11 @@ public class ProductController {
         }
         productService.saveItem(request);
         return ResponseEntity.status(HttpStatus.OK).body("Order Placed Successfully");
+    }
+
+    @GetMapping("/api/v1/orders/{id}")
+    public ResponseEntity<List<OrderResponseDto>> getMyOrders(@PathVariable Long id){
+        List<OrderResponseDto> response = productService.getOrders(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
