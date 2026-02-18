@@ -12,7 +12,7 @@ import com.deliverybackend.delivery.user.entities.Order;
 @Repository
 public interface OrderRepository extends JpaRepository<Order,Long> {
     @Query(value = "Select * from orders_details where user_order_id = ?1 and order_status != 'Delivered'",nativeQuery = true)
-    Optional<List<Order>> findByAllId(Long id);
+    List<Order> findByAllId(Long id);
 
     @Query(value = "select * from orders_details where id=?1",nativeQuery = true)
     Optional<Order> findBySingleId(Long id);
