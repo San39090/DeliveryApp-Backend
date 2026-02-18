@@ -10,10 +10,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.deliverybackend.delivery.admin.entities.Items;
 import com.deliverybackend.delivery.user.dto.DashboardResponseDto;
 import com.deliverybackend.delivery.user.dto.OrderRequestDto;
 import com.deliverybackend.delivery.user.dto.OrderResponseDto;
+import com.deliverybackend.delivery.user.dto.SimilarProductsResponseDto;
 import com.deliverybackend.delivery.user.service.ProductService;
 
 @RestController
@@ -44,6 +48,18 @@ public class ProductController {
     @GetMapping("/api/v1/orders/{id}")
     public ResponseEntity<List<OrderResponseDto>> getMyOrders(@PathVariable Long id){
         List<OrderResponseDto> response = productService.getOrders(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @GetMapping("/api/v1/similar-items")
+    public ResponseEntity<List<SimilarProductsResponseDto>> similarItems(@RequestParam Long categoryId){
+        List<SimilarProductsResponseDto> response = productService.getSimilar(categoryId);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @GetMapping("/api/v1/product/details")
+    public ResponseEntity<Items> productDetails(@RequestParam Long id){
+        Items response = productService.getItemDetails(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

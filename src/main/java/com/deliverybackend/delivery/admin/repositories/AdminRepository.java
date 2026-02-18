@@ -12,9 +12,9 @@ import com.deliverybackend.delivery.admin.entities.Admin;
 @Repository
 public interface AdminRepository extends JpaRepository<Admin,Long> {
     
-    @Query(value = "select * from admins where email = ?1 and status = true",nativeQuery = true)
+    @Query(value = "select * from admins where email = ?1 and status = TRUE",nativeQuery = true)
     Optional<Admin> findByEmail(String email,Boolean status);
 
-    @Query (value  = "select * from admins where status = true",nativeQuery = true)
+    @Query (value  = "select * from admins where status = TRUE",nativeQuery = true)
     List<Admin> fetchPresent();
 }
