@@ -23,7 +23,7 @@ public class ItemsService {
     
     public void storeItems(ItemsRequestDto request){
         Items items = new Items();
-        Optional<Category> optionalCategory = categoryRepository.findById(request.getCategory());
+        Optional<Category> optionalCategory = categoryRepository.findByNameAndStatus(request.getCategory());
         if(optionalCategory.isPresent()){
             items.setCategory(optionalCategory.get());
         }
@@ -46,7 +46,7 @@ public class ItemsService {
 
     public void modifyItems(ItemsRequestDto request,Long id){
         Items items = itemsRepository.findById(id).orElseThrow(()->new CustomException("Not Found", "Product not found"));
-        Optional<Category> optionalCategory = categoryRepository.findById(request.getCategory());
+        Optional<Category> optionalCategory = categoryRepository.findByNameAndStatus(request.getCategory());
         if(optionalCategory.isPresent()){
             items.setCategory(optionalCategory.get());
         }
