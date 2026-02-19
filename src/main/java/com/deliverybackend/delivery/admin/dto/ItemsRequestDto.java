@@ -7,7 +7,7 @@ public class ItemsRequestDto {
     private String name;
     private String description;
     private Double price;
-    private Long category;
+    private String category;
     private Boolean status;
     private String photo;
     private Double quantity;
