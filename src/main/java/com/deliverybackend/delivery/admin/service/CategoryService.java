@@ -23,7 +23,7 @@ public class CategoryService {
     public void addCategory(CategoryRequestDto request){
         Optional<Category> present = categoryRepository.findByNameAndStatus(request.getName());
         if(present.isPresent()){
-            throw new RuntimeException("Category already exists"+request.getName());   
+            throw new RuntimeException("Category already exists "+request.getName());   
         }
         Category category = new Category();
         category.setFullUnits(request.getFullUnits());
@@ -37,8 +37,9 @@ public class CategoryService {
     public List<CategoryResponseDto> getCategory(){
         List<CategoryResponseDto> response = new ArrayList<>();
         List<Category> category = categoryRepository.getCategories();
-        if(category.isEmpty())
+        if(category.isEmpty()){
             throw new RuntimeException("No Categories are present");
+        }
         for(Category dtos:category){
             CategoryResponseDto dto = new CategoryResponseDto();
             dto.setFullUnits(dtos.getFullUnits());

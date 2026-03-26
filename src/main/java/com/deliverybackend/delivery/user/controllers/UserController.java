@@ -1,5 +1,7 @@
 package com.deliverybackend.delivery.user.controllers;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,12 +10,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.deliverybackend.delivery.user.dto.LoginResponseDto;
 import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
 import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
+import com.deliverybackend.delivery.user.entities.User;
 import com.deliverybackend.delivery.user.dto.LocationRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
 import com.deliverybackend.delivery.user.service.UserService;
@@ -47,6 +51,15 @@ public class UserController {
     public ResponseEntity<ProfileResponseDto> getProfileInfo(@PathVariable Long id){
         ProfileResponseDto response = loginService.getProfile(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PutMapping("/api/v1.profile/edit/{id}")
+    public ResponseEntity<String> updateProfile(@PathVariable Long id, @RequestBody RegisterRequestDto request){
+        if(request == null){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Empty request");
+        }
+        String res = loginService.editProfile(request,id);
+        return ResponseEntity.status(HttpStatus.OK).body(res);
     }
 
     @PatchMapping("/api/v1/savelocation")

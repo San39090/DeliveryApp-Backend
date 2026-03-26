@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.deliverybackend.delivery.admin.dto.AdminEditRequestDto;
+import com.deliverybackend.delivery.admin.dto.AdminLoginRequestDto;
+import com.deliverybackend.delivery.admin.dto.AdminLoginResponseDto;
 import com.deliverybackend.delivery.admin.dto.AdminRequestDto;
 import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
 import com.deliverybackend.delivery.admin.entities.Admin;
@@ -21,12 +23,12 @@ public class AdminService {
     AdminRepository adminRepository;
     
     public String saveAdmin(AdminRequestDto request){
-        Optional<Admin> present = adminRepository.findByEmail(request.getEmail(),true);
+        Optional<Admin> present = adminRepository.findByEmail(request.getEmail().toLowerCase(),true);
         if(present.isPresent()){
             throw new CustomException("Found email", "User already exists");
         }
         Admin admin = new Admin();
-        admin.setEmail(request.getEmail());
+        admin.setEmail(request.getEmail().toLowerCase());
         admin.setName(request.getName());
         admin.setPassword(request.getPassword());
         admin.setPhoneNumber(request.getPhoneNumber());
@@ -53,7 +55,7 @@ public class AdminService {
 
     public void editAdmin(Long id,AdminEditRequestDto request){
         Admin admin = adminRepository.findById(id).orElseThrow(()-> new CustomException("Not Found","Admin does not exist"));
-        admin.setEmail(request.getEmail());
+        admin.setEmail(request.getEmail().toLowerCase());
         admin.setName(request.getName());
         admin.setPhoneNumber(request.getPhoneNumber());
         admin.setRole(request.getRole());
@@ -69,11 +71,28 @@ public class AdminService {
     public AdminResponseDto adminId(Long id){
         Admin admin = adminRepository.findById(id).orElseThrow(()-> new CustomException("Not found", "Admin not found"));
         AdminResponseDto dto = new AdminResponseDto();
-        dto.setEmail(admin.getEmail());
+        dto.setEmail(admin.getEmail().toLowerCase());
         dto.setId(admin.getId());
         dto.setName(admin.getName());
         dto.setPhoneNumber(admin.getPhoneNumber());
         dto.setRole(admin.getRole());
         return dto;
+    }
+
+    public AdminLoginResponseDto adminLogin(AdminLoginRequestDto request){
+        Optional<Admin> adminOptional = adminRepository.findByEmail(request.getEmail().toLowerCase(), true);
+        if(!adminOptional.isPresent()){
+            throw new CustomException("Not found", "Admin not found");
+        }
+        Admin admin = adminOptional.get();
+        if(!admin.getPassword().equals(request.getPassword())){
+            throw new CustomException("Admin found", "Incorrect Password");
+        }
+        AdminLoginResponseDto response = new AdminLoginResponseDto();
+        response.setId(admin.getId());
+        response.setPhoneNumber(admin.getPhoneNumber());
+        response.setUserName(admin.getName());
+        response.setToken(admin.getToken());
+        return response;
     }
 }
