@@ -11,4 +11,6 @@ public class ItemsRequestDto {
     private Boolean status;
     private String photo;
     private Double quantity;
+    private Float percent;
+    private Double discount;
 }

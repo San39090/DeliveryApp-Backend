@@ -28,5 +28,5 @@ public class Order {
 
     @ManyToOne
     @JoinColumn(name = "user_order_id")
-    private Login login;
+    private User login;
 }

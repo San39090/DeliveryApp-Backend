@@ -1,11 +1,25 @@
 package com.deliverybackend.delivery.user.repositories;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.deliverybackend.delivery.user.entities.Order;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order,Long> {
-    
+    @Query(value = "Select * from orders_details where user_order_id = ?1 and order_status != 'Delivered'",nativeQuery = true)
+    List<Order> findByAllId(Long id);
+
+    @Query(value = "select * from orders_details where id=?1",nativeQuery = true)
+    Optional<Order> findBySingleId(Long id);
+
+    @Query(value = "select * from orders_details where order_status = 'Delivered'", nativeQuery = true)
+    Optional<List<Order>> completedDeliveries();
+
+    @Query(value = "select * from orders_details where order_status != 'Delivered'", nativeQuery = true)
+    Optional<List<Order>> pendingOrders();
 }

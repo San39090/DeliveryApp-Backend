@@ -22,7 +22,6 @@ public class ItemsController {
     @Autowired
     ItemsService itemsService;
 
-    
     @PostMapping("/api/v1/additems")
     public ResponseEntity<String> saveItems(@RequestBody ItemsRequestDto request){
         if(request==null ){

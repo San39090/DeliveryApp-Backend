@@ -8,4 +8,5 @@ public class RegisterRequestDto {
     private String phoneNumber;
     private String email;
     private String password;
+    private String address;
 }

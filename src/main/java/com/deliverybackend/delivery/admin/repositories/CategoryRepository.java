@@ -12,9 +12,9 @@ import com.deliverybackend.delivery.admin.entities.Category;
 @Repository
 public interface CategoryRepository extends JpaRepository<Category,Long> {
     
-    @Query(value = "select * from category_table where name = ?1 and status = true",nativeQuery = true)
+    @Query(value = "select * from category_table where name = ?1 and status = TRUE",nativeQuery = true)
     Optional<Category>findByNameAndStatus(String name);
 
-    @Query(value = "select * from category_table where status = true",nativeQuery = true)
+    @Query(value = "select * from category_table where status = TRUE",nativeQuery = true)
     List<Category> getCategories();
 }

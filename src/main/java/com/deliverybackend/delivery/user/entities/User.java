@@ -10,7 +10,7 @@ import lombok.Data;
 @Entity
 @Data
 @Table(name = "users")
-public class Login {
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,4 +18,6 @@ public class Login {
     private String email;
     private String phoneNumber;
     private String password;
+    private String locationUrl;
+    private String address;
 }
