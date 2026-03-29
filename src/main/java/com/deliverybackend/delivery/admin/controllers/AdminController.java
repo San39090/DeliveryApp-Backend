@@ -1,6 +1,7 @@
 package com.deliverybackend.delivery.admin.controllers;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,9 +15,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.deliverybackend.delivery.admin.dto.AdminEditRequestDto;
+import com.deliverybackend.delivery.admin.dto.AdminLoginRequestDto;
+import com.deliverybackend.delivery.admin.dto.AdminLoginResponseDto;
 import com.deliverybackend.delivery.admin.dto.AdminRequestDto;
 import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
+import com.deliverybackend.delivery.admin.entities.Admin;
 import com.deliverybackend.delivery.admin.service.AdminService;
+import com.deliverybackend.delivery.common.CustomException;
 
 @RestController
 public class AdminController {
@@ -30,7 +35,7 @@ public class AdminController {
             return ResponseEntity.status(HttpStatus.OK).body("Empty fields");
         }
         String res = adminService.saveAdmin(request);
-        return ResponseEntity.status(HttpStatus.OK).body("Admin created successfully");
+        return ResponseEntity.status(HttpStatus.OK).body(res);
     }
 
     @GetMapping("/api/v1/getadmins")
@@ -58,5 +63,14 @@ public class AdminController {
     public ResponseEntity<AdminResponseDto> adminById(@PathVariable Long id){
         AdminResponseDto response = adminService.adminId(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PostMapping("/api/v1/admin/login")
+    public ResponseEntity<AdminLoginResponseDto> loginAdmin(@RequestBody AdminLoginRequestDto request){
+        if(request==null){
+            throw new CustomException("Empty Request", "Payload is empty");
+        }
+        AdminLoginResponseDto foundAdmin = adminService.adminLogin(request);
+        return ResponseEntity.status(HttpStatus.OK).body(foundAdmin);
     }
 }

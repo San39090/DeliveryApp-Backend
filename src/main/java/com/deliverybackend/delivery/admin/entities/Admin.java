@@ -21,4 +21,5 @@ public class Admin {
     private String phoneNumber;
     private Boolean status;
     private String role;
+    private String token;
 }

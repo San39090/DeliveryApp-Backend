@@ -2,12 +2,14 @@ package com.deliverybackend.delivery.user.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.deliverybackend.delivery.admin.dto.CustomerResponseDto;
 import com.deliverybackend.delivery.common.CustomException;
+import com.deliverybackend.delivery.common.JwUtil;
 import com.deliverybackend.delivery.user.dto.LocationRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginResponseDto;
@@ -22,8 +24,11 @@ public class UserService {
     @Autowired
     UserRepository loginRepository;
 
+    @Autowired
+    JwUtil jwUtil;
+
     public LoginResponseDto loginUser(LoginRequestDto request) {
-        String email = request.getUserName();
+        String email = request.getUserName().toLowerCase();
         String password = request.getPassword();
         User user = loginRepository.findByEmail(email)
                 .orElseThrow(() -> new CustomException("Not found", "User not found"));
@@ -31,16 +36,19 @@ public class UserService {
         if(!user.getPassword().equals(password)){
             throw new CustomException("Invalid Credentials", "Incorrect Password");
         }
+        String token = jwUtil.generateToken(user.getEmail());
         dto.setName(user.getName());
         dto.setEmail(user.getEmail());
         dto.setPhoneNumber(user.getPhoneNumber());
         dto.setId(user.getId());
+        dto.setToken(token);
         return dto;
     }
 
     public void registerUser(RegisterRequestDto request){
+        User existingUser = loginRepository.findByEmail(request.getEmail().toLowerCase()).orElseThrow(()->new CustomException("User Found", "User already exists"));
         User login = new User();
-        login.setEmail(request.getEmail());
+        login.setEmail(request.getEmail().toLowerCase());
         login.setName(request.getName());
         login.setPassword(request.getPassword());
         login.setPhoneNumber(request.getPhoneNumber());
@@ -77,5 +85,16 @@ public class UserService {
         User user = loginRepository.findById(request.getUserId()).orElseThrow(()->new CustomException("Not found", "User not found"));
         user.setLocationUrl(request.getLocationUrl());
         loginRepository.save(user);
+    }
+
+    public String editProfile(RegisterRequestDto request, Long id){
+        User user = loginRepository.findById(id).orElseThrow(()->new CustomException("Not found", "User not found"));
+        user.setEmail(request.getEmail().toLowerCase());
+        user.setAddress(request.getAddress());
+        user.setName(request.getName());
+        user.setPassword(request.getPassword());
+        user.setPhoneNumber(request.getPhoneNumber());
+        loginRepository.save(user);
+        return "Success";
     }
 }
