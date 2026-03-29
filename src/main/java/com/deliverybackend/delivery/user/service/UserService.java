@@ -28,7 +28,7 @@ public class UserService {
     JwUtil jwUtil;
 
     public LoginResponseDto loginUser(LoginRequestDto request) {
-        String email = request.getUserName();
+        String email = request.getUserName().toLowerCase();
         String password = request.getPassword();
         User user = loginRepository.findByEmail(email)
                 .orElseThrow(() -> new CustomException("Not found", "User not found"));
@@ -46,8 +46,9 @@ public class UserService {
     }
 
     public void registerUser(RegisterRequestDto request){
+        User existingUser = loginRepository.findByEmail(request.getEmail().toLowerCase()).orElseThrow(()->new CustomException("User Found", "User already exists"));
         User login = new User();
-        login.setEmail(request.getEmail());
+        login.setEmail(request.getEmail().toLowerCase());
         login.setName(request.getName());
         login.setPassword(request.getPassword());
         login.setPhoneNumber(request.getPhoneNumber());
