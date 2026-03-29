@@ -21,5 +21,8 @@ public interface OrderRepository extends JpaRepository<Order,Long> {
     Optional<List<Order>> completedDeliveries();
 
     @Query(value = "select * from orders_details where order_status != 'Delivered'", nativeQuery = true)
-    Optional<List<Order>> pendingOrders();
+    List<Order> pendingOrders();
+
+    @Query(value = "Select o.* from orders_details o join users u on o.user_order_id = u.id where u.id = ?1",nativeQuery = true)
+    List<Order> findByUserId(Long id);
 }

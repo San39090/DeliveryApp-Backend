@@ -21,7 +21,9 @@ public class Order {
     private Long id;
 
     private String name;
+    private String imageUrl;
     private Integer quantity;
+    private String category;
     private Double price;
     private LocalDateTime orderPlacedTime;
     private String orderStatus;

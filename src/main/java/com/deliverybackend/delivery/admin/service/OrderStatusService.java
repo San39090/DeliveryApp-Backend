@@ -31,24 +31,22 @@ public class OrderStatusService {
     }
 
     public List<OrderStatusReponseDto> pendingItems() {
-        Optional<List<Order>> listsOptional = orderRepository.pendingOrders();
+        List<Order> lists = orderRepository.pendingOrders();
         List<OrderStatusReponseDto> response = new ArrayList<>();
-        if (listsOptional.isPresent()) {
-            List<Order> lists = listsOptional.get();
-            for (Order list : lists) {
-                OrderStatusReponseDto dto = new OrderStatusReponseDto();
-                dto.setEmail(list.getLogin().getEmail());
-                dto.setId(list.getId());
-                dto.setProductName(list.getName());
-                dto.setName(list.getLogin().getName());
-                dto.setOrderStatus(list.getOrderStatus());
-                dto.setPhoneNumber(list.getLogin().getPhoneNumber());
-                dto.setPrice(list.getPrice());
-                dto.setQuantity(list.getQuantity());
-                dto.setAddress(list.getLogin().getAddress());
-                dto.setTime(list.getOrderPlacedTime());
-                response.add(dto);
-            }
+        for (Order list : lists) {
+            OrderStatusReponseDto dto = new OrderStatusReponseDto();
+            dto.setEmail(list.getLogin().getEmail());
+            dto.setId(list.getId());
+            dto.setCategory(list.getCategory());
+            dto.setProductName(list.getName());
+            dto.setName(list.getLogin().getName());
+            dto.setOrderStatus(list.getOrderStatus());
+            dto.setPhoneNumber(list.getLogin().getPhoneNumber());
+            dto.setPrice(list.getPrice());
+            dto.setQuantity(list.getQuantity());
+            dto.setAddress(list.getLogin().getAddress());
+            dto.setTime(list.getOrderPlacedTime());
+            response.add(dto);
         }
         return response;
     }
