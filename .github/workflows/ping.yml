@@ -1,4 +1,4 @@
-name: Keep Server Alive
+name: Keep Stage Server Alive
 
 on:
   schedule:
@@ -10,6 +10,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Ping backend
+      - name: Ping backend Stage
         run: |
-          curl -s https://deliveryapp-backend-main.onrender.com/health > /dev/null
+          curl -s https://deliveryapp-backend-stage.onrender.com/health > /dev/null
