@@ -24,6 +24,7 @@ public class Order {
     private String imageUrl;
     private Integer quantity;
     private String category;
+    private String orderId;
     private Double price;
     private LocalDateTime orderPlacedTime;
     private String orderStatus;
