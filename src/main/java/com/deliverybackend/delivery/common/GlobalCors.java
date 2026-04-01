@@ -15,7 +15,7 @@ public class GlobalCors {
             @Override
             public void addCorsMappings(CorsRegistry registry){
                 registry.addMapping("/**")
-                .allowedOrigins("http://localhost:3000","https://deliveryapp-admin-5bm3.onrender.com","http:")
+                .allowedOrigins("http://localhost:3000","https://deliveryapp-admin-5bm3.onrender.com","https://deliveryapp-admin-stage.onrender.com","http:")
                 .allowedMethods("GET","POST","PUT","PATCH")
                 .allowedHeaders("*")
                 .allowCredentials(true);
