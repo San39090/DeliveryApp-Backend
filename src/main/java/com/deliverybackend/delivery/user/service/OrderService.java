@@ -35,7 +35,7 @@ public class OrderService {
             order.setPrice(orderRequest.getPrice());
             order.setOrderPlacedTime(LocalDateTime.now());
             order.setQuantity(orderRequest.getQuantity());
-            order.setOrderStatus("Placed");
+            order.setOrderStatus("Order Placed");
             order.setImageUrl(orderRequest.getImageUrl());
             order.setCategory(orderRequest.getCategory());
             User user = userRepository.findById(orderRequest.getUserId()).orElseThrow(()->new CustomException("User Not Found","User does not exist"));
@@ -53,9 +53,13 @@ public class OrderService {
         User user = userRepository.findById(id).orElseThrow(()->new CustomException("User Not Found","User does not exist"));
         List<Order> orders = orderRepository.findByUserId(id);
         List<DisplayOrderDto> displayOrders = new ArrayList<>();
+        String orderId = generateOrderId();
         for(Order order: orders){
             DisplayOrderDto displayOrder = new DisplayOrderDto();
             displayOrder.setName(order.getName());
+            displayOrder.setStatus(order.getOrderStatus());
+            displayOrder.setOrderPlacedTime(order.getOrderPlacedTime());
+            displayOrder.setOrderId(orderId);
             displayOrder.setPrice(order.getPrice());
             displayOrder.setQuantity(order.getQuantity());
             displayOrder.setImageUrl(order.getImageUrl());
@@ -63,6 +67,17 @@ public class OrderService {
             displayOrders.add(displayOrder);
         }
         return displayOrders;
+    }
+
+    //Helpers
+    private String generateOrderId(){
+        String orderId = "DNA";
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        for(int i=0;i<5;i++){
+            int index = (int)(Math.random()*characters.length());
+            orderId += characters.charAt(index);
+        }
+        return orderId;
     }
 
 }
