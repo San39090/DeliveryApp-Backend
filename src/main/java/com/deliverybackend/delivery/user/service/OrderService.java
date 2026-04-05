@@ -28,7 +28,7 @@ public class OrderService {
     public PlaceOrderResponseDto placeOrder(List<PlaceOrderRequestDto> request){
         PlaceOrderResponseDto response = new PlaceOrderResponseDto();
         List<Order> orders = new ArrayList<>();
-
+        String generateOrderId = generateOrderId();
         for(PlaceOrderRequestDto orderRequest:request){
             Order order = new Order();
             order.setName(orderRequest.getName());
@@ -38,6 +38,7 @@ public class OrderService {
             order.setOrderStatus("Order Placed");
             order.setImageUrl(orderRequest.getImageUrl());
             order.setCategory(orderRequest.getCategory());
+            order.setOrderId(generateOrderId);
             User user = userRepository.findById(orderRequest.getUserId()).orElseThrow(()->new CustomException("User Not Found","User does not exist"));
             order.setLogin(user);
             orders.add(order);
@@ -53,13 +54,12 @@ public class OrderService {
         User user = userRepository.findById(id).orElseThrow(()->new CustomException("User Not Found","User does not exist"));
         List<Order> orders = orderRepository.findByUserId(id);
         List<DisplayOrderDto> displayOrders = new ArrayList<>();
-        String orderId = generateOrderId();
         for(Order order: orders){
             DisplayOrderDto displayOrder = new DisplayOrderDto();
             displayOrder.setName(order.getName());
             displayOrder.setStatus(order.getOrderStatus());
             displayOrder.setOrderPlacedTime(order.getOrderPlacedTime());
-            displayOrder.setOrderId(orderId);
+            displayOrder.setOrderId(order.getOrderId());
             displayOrder.setPrice(order.getPrice());
             displayOrder.setQuantity(order.getQuantity());
             displayOrder.setImageUrl(order.getImageUrl());
