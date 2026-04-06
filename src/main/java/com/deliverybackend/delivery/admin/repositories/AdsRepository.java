@@ -11,6 +11,6 @@ import com.deliverybackend.delivery.admin.entities.Ads;
 @Repository
 public interface AdsRepository extends JpaRepository<Ads,Long> {
     
-    @Query(value = "SELECT a FROM Ads a WHERE a.active = true",nativeQuery = true)
+    @Query(value = "SELECT * FROM Ads a WHERE a.active = true",nativeQuery = true)
     List<Ads> getActive();
 }

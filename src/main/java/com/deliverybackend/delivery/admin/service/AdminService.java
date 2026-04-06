@@ -15,12 +15,16 @@ import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
 import com.deliverybackend.delivery.admin.entities.Admin;
 import com.deliverybackend.delivery.admin.repositories.AdminRepository;
 import com.deliverybackend.delivery.common.CustomException;
+import com.deliverybackend.delivery.common.JwUtil;
 
 @Service
 public class AdminService {
 
     @Autowired
     AdminRepository adminRepository;
+
+    @Autowired
+    JwUtil jwt;
     
     public String saveAdmin(AdminRequestDto request){
         Optional<Admin> present = adminRepository.findByEmail(request.getEmail().toLowerCase(),true);
@@ -88,11 +92,12 @@ public class AdminService {
         if(!admin.getPassword().equals(request.getPassword())){
             throw new CustomException("Admin found", "Incorrect Password");
         }
+        String token = jwt.generateToken(admin.getEmail());
         AdminLoginResponseDto response = new AdminLoginResponseDto();
         response.setId(admin.getId());
         response.setPhoneNumber(admin.getPhoneNumber());
         response.setUserName(admin.getName());
-        response.setToken(admin.getToken());
+        response.setToken(token);
         return response;
     }
 }

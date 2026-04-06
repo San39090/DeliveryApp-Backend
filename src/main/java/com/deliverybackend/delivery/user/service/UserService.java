@@ -1,5 +1,6 @@
 package com.deliverybackend.delivery.user.service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -61,6 +62,8 @@ public class UserService {
         ProfileResponseDto response = new ProfileResponseDto();
         response.setEmail(login.getEmail());
         response.setName(login.getName());
+        response.setAddress(login.getAddress());
+        response.setCreatedAt(login.getCreatedAt());
         response.setPhoneNumber(login.getPhoneNumber());
         return response;
     }
@@ -93,7 +96,9 @@ public class UserService {
         user.setAddress(request.getAddress());
         user.setName(request.getName());
         user.setPassword(request.getPassword());
+        user.setAddress(request.getAddress());
         user.setPhoneNumber(request.getPhoneNumber());
+        user.setModifiedAt(LocalDateTime.now());
         loginRepository.save(user);
         return "Success";
     }

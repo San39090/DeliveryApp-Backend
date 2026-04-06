@@ -46,6 +46,7 @@ public class OrderStatusService {
             dto.setQuantity(list.getQuantity());
             dto.setAddress(list.getLogin().getAddress());
             dto.setTime(list.getOrderPlacedTime());
+            dto.setOrderId(list.getOrderId());
             response.add(dto);
         }
         return response;
@@ -68,6 +69,8 @@ public class OrderStatusService {
                 dto.setQuantity(list.getQuantity());
                 dto.setAddress(list.getLogin().getAddress());
                 dto.setTime(list.getOrderPlacedTime());
+                dto.setCategory(list.getCategory());
+                dto.setImageUrl(list.getImageUrl());
                 response.add(dto);
             }
         }

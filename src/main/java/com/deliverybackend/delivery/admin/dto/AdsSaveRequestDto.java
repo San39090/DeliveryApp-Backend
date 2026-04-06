@@ -4,5 +4,5 @@ import lombok.Data;
 
 @Data
 public class AdsSaveRequestDto {
-    private String ImageUrl;
+    private String imageUrl;
 }
