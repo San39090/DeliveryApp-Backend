@@ -18,4 +18,6 @@ public class OrderStatusReponseDto {
     private String productDescription;
     private String category;
     private String address;
+    private String orderId;
+    private String imageUrl;
 }

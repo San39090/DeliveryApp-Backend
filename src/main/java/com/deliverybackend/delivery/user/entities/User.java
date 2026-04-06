@@ -1,5 +1,7 @@
 package com.deliverybackend.delivery.user.entities;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,4 +22,6 @@ public class User {
     private String password;
     private String locationUrl;
     private String address;
+    private LocalDateTime createdAt;
+    private LocalDateTime modifiedAt;
 }
