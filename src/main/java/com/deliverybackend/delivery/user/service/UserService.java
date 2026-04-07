@@ -47,13 +47,18 @@ public class UserService {
     }
 
     public void registerUser(RegisterRequestDto request){
-        User existingUser = loginRepository.findByEmail(request.getEmail().toLowerCase()).orElseThrow(()->new CustomException("User Found", "User already exists"));
+        Optional<User> existingUser = loginRepository.findByEmail(request.getEmail().toLowerCase());
+        if(existingUser.isPresent()){
+            throw new CustomException("User found", "User already exists");
+        }
         User login = new User();
         login.setEmail(request.getEmail().toLowerCase());
         login.setName(request.getName());
         login.setPassword(request.getPassword());
         login.setPhoneNumber(request.getPhoneNumber());
         login.setAddress(request.getAddress());
+        login.setCreatedAt(LocalDateTime.now());
+        login.setModifiedAt(LocalDateTime.now());
         loginRepository.save(login);
     }
 

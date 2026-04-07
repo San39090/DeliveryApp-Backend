@@ -53,7 +53,7 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @PutMapping("/api/v1.profile/edit/{id}")
+    @PutMapping("/api/v1/profile/edit/{id}")
     public ResponseEntity<String> updateProfile(@PathVariable Long id, @RequestBody RegisterRequestDto request){
         if(request == null){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Empty request");
