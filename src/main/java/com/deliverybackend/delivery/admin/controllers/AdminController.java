@@ -22,12 +22,16 @@ import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
 import com.deliverybackend.delivery.admin.entities.Admin;
 import com.deliverybackend.delivery.admin.service.AdminService;
 import com.deliverybackend.delivery.common.CustomException;
+import com.deliverybackend.delivery.common.JwUtil;
 
 @RestController
 public class AdminController {
 
     @Autowired
     AdminService adminService;
+
+    @Autowired
+    JwUtil jwutil;
     
     @PostMapping("/api/v1/createadmin")
     public ResponseEntity<String> registerAdmin(@RequestBody AdminRequestDto request){
@@ -72,5 +76,14 @@ public class AdminController {
         }
         AdminLoginResponseDto foundAdmin = adminService.adminLogin(request);
         return ResponseEntity.status(HttpStatus.OK).body(foundAdmin);
+    }
+
+    @PostMapping("/api/v1/validatetoken")
+    public ResponseEntity<Boolean> validateToken(@RequestBody String email, @RequestBody String token){
+        if(email == null || token == null){
+            throw new CustomException("Empty Request", "Email or token is not present");
+        }
+        Boolean status = jwutil.validateToken(token, email);
+        return ResponseEntity.status(HttpStatus.OK).body(status);
     }
 }
