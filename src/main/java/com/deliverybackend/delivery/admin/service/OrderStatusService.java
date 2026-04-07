@@ -47,6 +47,8 @@ public class OrderStatusService {
             dto.setAddress(list.getLogin().getAddress());
             dto.setTime(list.getOrderPlacedTime());
             dto.setOrderId(list.getOrderId());
+            dto.setImageUrl(list.getImageUrl());
+            dto.setAddress(list.getLogin().getAddress());
             response.add(dto);
         }
         return response;
