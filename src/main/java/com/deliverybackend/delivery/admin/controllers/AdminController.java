@@ -19,6 +19,7 @@ import com.deliverybackend.delivery.admin.dto.AdminLoginRequestDto;
 import com.deliverybackend.delivery.admin.dto.AdminLoginResponseDto;
 import com.deliverybackend.delivery.admin.dto.AdminRequestDto;
 import com.deliverybackend.delivery.admin.dto.AdminResponseDto;
+import com.deliverybackend.delivery.admin.dto.TokenValidationRequestDto;
 import com.deliverybackend.delivery.admin.entities.Admin;
 import com.deliverybackend.delivery.admin.service.AdminService;
 import com.deliverybackend.delivery.common.CustomException;
@@ -79,11 +80,11 @@ public class AdminController {
     }
 
     @PostMapping("/api/v1/validatetoken")
-    public ResponseEntity<Boolean> validateToken(@RequestBody String email, @RequestBody String token){
-        if(email == null || token == null){
-            throw new CustomException("Empty Request", "Email or token is not present");
+    public ResponseEntity<Boolean> validateToken(@RequestBody TokenValidationRequestDto request){
+        if(request == null){
+            throw new CustomException("Empty Request", "Payload is not present");
         }
-        Boolean status = jwutil.validateToken(token, email);
+        Boolean status = jwutil.validateToken(request.getToken(), request.getEmail());
         return ResponseEntity.status(HttpStatus.OK).body(status);
     }
 }
