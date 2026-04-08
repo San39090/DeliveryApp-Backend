@@ -107,4 +107,9 @@ public class UserService {
         loginRepository.save(user);
         return "Success";
     }
+
+    public Boolean verifyEmail(String email){
+        Optional<User> user = loginRepository.findByEmail(email);
+        return user.isPresent();
+    }
 }
