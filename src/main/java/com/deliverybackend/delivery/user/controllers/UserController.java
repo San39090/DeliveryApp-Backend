@@ -18,6 +18,7 @@ import com.deliverybackend.delivery.user.dto.LoginResponseDto;
 import com.deliverybackend.delivery.user.dto.ProfileResponseDto;
 import com.deliverybackend.delivery.user.dto.RegisterRequestDto;
 import com.deliverybackend.delivery.user.entities.User;
+import com.deliverybackend.delivery.common.CustomException;
 import com.deliverybackend.delivery.user.dto.LocationRequestDto;
 import com.deliverybackend.delivery.user.dto.LoginRequestDto;
 import com.deliverybackend.delivery.user.service.UserService;
@@ -69,6 +70,15 @@ public class UserController {
         }
         loginService.saveLocation(request);
         return ResponseEntity.status(HttpStatus.OK).body("Location saved successfully");
+    }
+
+    @PostMapping("/api/v1/verify/email")
+    public ResponseEntity<Boolean> verifyEmail(@RequestBody String email){
+        if(email == null){
+            throw new CustomException("Empty request", "Email is empty");
+        }
+        Boolean status = loginService.verifyEmail(email);
+        return ResponseEntity.status(HttpStatus.OK).body(status);
     }
 
 }
