@@ -98,6 +98,7 @@ public class AdminService {
         response.setPhoneNumber(admin.getPhoneNumber());
         response.setUserName(admin.getName());
         response.setToken(token);
+        response.setRole(admin.getRole());
         return response;
     }
 }

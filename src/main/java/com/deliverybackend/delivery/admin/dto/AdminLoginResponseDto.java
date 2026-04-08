@@ -8,4 +8,5 @@ public class AdminLoginResponseDto {
     private String userName;
     private String phoneNumber;
     private String token;
+    private String role;
 }
