@@ -1,5 +1,6 @@
 package com.deliverybackend.delivery.admin.service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -7,9 +8,12 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.deliverybackend.delivery.admin.dto.CancelledResponseDto;
 import com.deliverybackend.delivery.admin.dto.OrderStatusReponseDto;
 import com.deliverybackend.delivery.admin.dto.OrderUpdateRequestDto;
+import com.deliverybackend.delivery.admin.dto.SingleOrderUpdateRequestDto;
 import com.deliverybackend.delivery.common.CustomException;
+import com.deliverybackend.delivery.user.dto.OrderStatusWholeRequestDto;
 import com.deliverybackend.delivery.user.entities.Order;
 import com.deliverybackend.delivery.user.repositories.OrderRepository;
 import com.deliverybackend.delivery.user.repositories.UserRepository;
@@ -27,6 +31,7 @@ public class OrderStatusService {
         Order orderStatus = orderRepository.findBySingleId(id)
                 .orElseThrow(() -> new CustomException("Not found", "order not present"));
         orderStatus.setOrderStatus(request.getStatus());
+        orderStatus.setModifiedAt(LocalDateTime.now());
         orderRepository.save(orderStatus);
     }
 
@@ -77,5 +82,40 @@ public class OrderStatusService {
             }
         }
         return response;
+    }
+
+    public List<CancelledResponseDto> cancelledOrders(){
+        List<Order> cancelledOrders = orderRepository.cancelledOrders();
+        List<CancelledResponseDto> responses = new ArrayList<>();
+        for(Order item:cancelledOrders){
+            CancelledResponseDto response = new CancelledResponseDto();
+            response.setOrderId(item.getOrderId());
+            response.setCancelledOn(item.getModifiedAt());
+            response.setCategoryName(item.getCategory());
+            response.setCustomerName(item.getLogin().getName());
+            response.setPhoneNumber(item.getLogin().getPhoneNumber());
+            response.setPrice(item.getPrice());
+            response.setProductName(item.getName());
+            responses.add(response);
+        }
+        return responses;
+    }
+
+    public void updateOrderStatusWhole(OrderStatusWholeRequestDto request){
+        List<Order> orders = orderRepository.updateOrderStatus(request.getOrderStatus(), request.getOrderId());
+        List<Order> updateOrderStatus = new ArrayList<>();
+        for(Order order : orders){
+            order.setOrderStatus(request.getOrderStatus());
+            order.setModifiedAt(LocalDateTime.now());
+            updateOrderStatus.add(order);
+        }
+        orderRepository.saveAll(updateOrderStatus);
+    }
+
+    public void updateSingleOrder(SingleOrderUpdateRequestDto request){
+        Order order = orderRepository.findById(request.getId()).orElseThrow(() -> new CustomException("Not found", "Order not present"));
+        order.setModifiedAt(LocalDateTime.now());
+        order.setOrderStatus(request.getOrderStatus());
+        orderRepository.save(order);
     }
 }

@@ -28,6 +28,7 @@ public class Order {
     private Double price;
     private LocalDateTime orderPlacedTime;
     private String orderStatus;
+    private LocalDateTime modifiedAt;
 
     @ManyToOne
     @JoinColumn(name = "user_order_id")
