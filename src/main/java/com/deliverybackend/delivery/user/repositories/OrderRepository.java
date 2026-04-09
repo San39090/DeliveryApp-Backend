@@ -29,6 +29,6 @@ public interface OrderRepository extends JpaRepository<Order,Long> {
     @Query(value = "Select * from order_details where order_status = 'Order Cancelled'",nativeQuery = true)
     List<Order> cancelledOrders();
 
-    @Query(value = "Select * order_details where order_status != 'Order Cancelled and orderId = ?2",nativeQuery = true)
+    @Query(value = "Select * order_details where order_status != 'Order Cancelled' and orderId = ?2",nativeQuery = true)
     List<Order> updateOrderStatus(String orderStatus,String orderId);
 }
