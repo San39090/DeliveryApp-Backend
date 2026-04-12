@@ -15,4 +15,5 @@ public class CancelledResponseDto {
     private LocalDateTime cancelledOn;
     private Integer quantity;
     private String imageUrl;
+    private String reason;
 }
