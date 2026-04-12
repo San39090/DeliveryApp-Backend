@@ -96,6 +96,8 @@ public class OrderStatusService {
             response.setPhoneNumber(item.getLogin().getPhoneNumber());
             response.setPrice(item.getPrice());
             response.setProductName(item.getName());
+            response.setQuantity(item.getQuantity());
+            response.setImageUrl(item.getImageUrl());
             responses.add(response);
         }
         return responses;
