@@ -13,6 +13,6 @@ public class CancelledResponseDto {
     private Double price;
     private String phoneNumber;
     private LocalDateTime cancelledOn;
-    private String quantity;
+    private Integer quantity;
     private String imageUrl;
 }
