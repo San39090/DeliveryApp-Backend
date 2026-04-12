@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class PlaceOrderRequestDto {
-    
+    private Long id;
     private String name;
     private String imageUrl;
     private Integer quantity;

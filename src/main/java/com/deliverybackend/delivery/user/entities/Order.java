@@ -29,6 +29,7 @@ public class Order {
     private LocalDateTime orderPlacedTime;
     private String orderStatus;
     private LocalDateTime modifiedAt;
+    private String reason;
 
     @ManyToOne
     @JoinColumn(name = "user_order_id")
