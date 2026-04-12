@@ -6,4 +6,5 @@ import lombok.Data;
 public class SingleOrderUpdateRequestDto {
     private String orderStatus;
     private Long id;
+    private String reason;
 }

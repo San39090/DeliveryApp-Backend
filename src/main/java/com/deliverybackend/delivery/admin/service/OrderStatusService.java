@@ -98,6 +98,7 @@ public class OrderStatusService {
             response.setProductName(item.getName());
             response.setQuantity(item.getQuantity());
             response.setImageUrl(item.getImageUrl());
+            response.setReason(item.getReason());
             responses.add(response);
         }
         return responses;
@@ -109,6 +110,7 @@ public class OrderStatusService {
         for(Order order : orders){
             order.setOrderStatus(request.getOrderStatus());
             order.setModifiedAt(LocalDateTime.now());
+            order.setReason(request.getReason());
             updateOrderStatus.add(order);
         }
         orderRepository.saveAll(updateOrderStatus);
@@ -118,6 +120,7 @@ public class OrderStatusService {
         Order order = orderRepository.findById(request.getId()).orElseThrow(() -> new CustomException("Not found", "Order not present"));
         order.setModifiedAt(LocalDateTime.now());
         order.setOrderStatus(request.getOrderStatus());
+        order.setReason(request.getReason());
         orderRepository.save(order);
     }
 }
