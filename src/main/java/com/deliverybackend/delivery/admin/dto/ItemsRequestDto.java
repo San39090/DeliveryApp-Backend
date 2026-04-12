@@ -10,7 +10,7 @@ public class ItemsRequestDto {
     private String category;
     private Boolean status;
     private String photo;
-    private Double quantity;
+    private Integer quantity;
     private Float percent;
     private Double discount;
 }

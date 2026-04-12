@@ -20,7 +20,7 @@ public class Items {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Double quantity;
+    private Integer quantity;
     private String name;
     private Double price;
     private String description;

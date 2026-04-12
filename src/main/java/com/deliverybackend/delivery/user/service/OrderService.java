@@ -7,6 +7,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.deliverybackend.delivery.admin.entities.Items;
+import com.deliverybackend.delivery.admin.repositories.ItemsRepository;
 import com.deliverybackend.delivery.common.CustomException;
 import com.deliverybackend.delivery.user.dto.DisplayOrderDto;
 import com.deliverybackend.delivery.user.dto.PlaceOrderRequestDto;
@@ -24,18 +26,34 @@ public class OrderService {
 
     @Autowired
     UserRepository userRepository;
+
+    @Autowired
+    ItemsRepository itemsRepository;
     
     public PlaceOrderResponseDto placeOrder(List<PlaceOrderRequestDto> request){
         PlaceOrderResponseDto response = new PlaceOrderResponseDto();
         List<Order> orders = new ArrayList<>();
         String generateOrderId = generateOrderId();
+        List<Items> itemsList = new ArrayList<>();
         for(PlaceOrderRequestDto orderRequest:request){
+            Items item = itemsRepository.findById(orderRequest.getId()).orElseThrow(()->new CustomException("Item Not Found","Item does not exist"));
+            String status = "Order Placed";
+            if(item.getQuantity() < orderRequest.getQuantity()){
+                status = "Order Cancelled";
+            }
+            else{
+                item.setQuantity(item.getQuantity() - orderRequest.getQuantity());
+                itemsList.add(item);
+            }
             Order order = new Order();
             order.setName(orderRequest.getName());
             order.setPrice(orderRequest.getPrice());
             order.setOrderPlacedTime(LocalDateTime.now());
             order.setQuantity(orderRequest.getQuantity());
-            order.setOrderStatus("Order Placed");
+            order.setOrderStatus(status);
+            if(status.equals("Order Cancelled")){
+                order.setReason("Out Of stock");
+            }
             order.setImageUrl(orderRequest.getImageUrl());
             order.setCategory(orderRequest.getCategory());
             order.setOrderId(generateOrderId);
@@ -43,7 +61,7 @@ public class OrderService {
             order.setLogin(user);
             orders.add(order);
         }
-
+        itemsRepository.saveAll(itemsList);
         orderRepository.saveAll(orders);
         response.setMessage("Order Placed Successfully");
 
