@@ -102,7 +102,7 @@ public class OrderStatusService {
     }
 
     public void updateOrderStatusWhole(OrderStatusWholeRequestDto request){
-        List<Order> orders = orderRepository.updateOrderStatus(request.getOrderStatus(), request.getOrderId());
+        List<Order> orders = orderRepository.updateOrderStatus(request.getOrderId());
         List<Order> updateOrderStatus = new ArrayList<>();
         for(Order order : orders){
             order.setOrderStatus(request.getOrderStatus());
